@@ -1,13 +1,22 @@
 services:
   vlmcsd:
-    image: mikolatero/vlmcsd:latest
+    image: eallion/kms:latest
     container_name: vlmcsd
     ports:
       - 1688:1688
+      - 16880:8080
     restart: always
+    init: true
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "nc", "-z", "localhost", "1688"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 1688 && wget -q --spider http://127.0.0.1:8080/healthz"]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 40s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

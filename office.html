@@ -1,128 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8">
-    <title>Office KMS 激活服务器 Unofficial</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="shortcut icon" href="assets/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Office 批量激活 · kms.eallion.com</title>
+    <meta name="description" content="基于 vlmcsd 的 Office KMS 批量激活服务，主机 kms.eallion.com，端口 1688。">
+    <link rel="stylesheet" href="assets/style.css?v=2">
+    <link rel="icon" href="assets/favicon.ico">
   </head>
-  <body class="default-theme">
-        <!-- 半透明背景层 -->
-        <div class="overlay" id="overlay"></div>
-  
-        <!-- 提示信息框 -->
-        <div class="modal" id="modal">
-          <button class="close-button" type="button" id="closeBtn">&times;</button>
-            <div class="modal-content">
-              <p>本站是非官方 VL 版本的 Office 系统批量激活服务。（已下线）</p>
-              <p>【免费】本服务完全免费，<code>telnet openwrt.lan 1688</code> 检测是否可用。</p>
-              <p>请用官方 <a href="https://www.microsoft.com/en-us/download/details.aspx?id=49117" target="_blank" rel="noopener noreferrer">Office Deployment Tool</a> 部署原版 Office，或使用 <a href="https://otp.landian.vip/zh-cn/" target="_blank" rel="noopener noreferrer">Office Tool Plus</a> 安装。</p>
-              <p>批量激活的 Key 请从 🔑 <a href="https://learn.microsoft.com/zh-cn/office/volume-license-activation/gvlks"
-                  target="_blank" rel="noopener noreferrer" title="KMS 客户端安装密钥" alt="KMS 客户端安装密钥">volume-license-activation</a>
-                获取。</p>
-              <p>建议购买正版 Office：👉 <a href="https://lizhi.shop/site/products/id/65?cid=1ad8oejz"
-                target="_blank" rel="noopener noreferrer" title="正版 Windows" alt="正版 Windows">lizhi.shop</a></p>
+  <body>
+    <main class="page">
+      <header class="page-head">
+        <div>
+          <h1>Office 批量激活</h1>
+          <p class="sub">KMS 主机 <code>kms.eallion.com</code> · 端口 <code>1688</code></p>
+        </div>
+        <nav class="segmented" aria-label="产品切换">
+          <a href="./index.html">Windows</a>
+          <a href="./office.html" aria-current="page">Office</a>
+        </nav>
+      </header>
+
+      <section class="term" aria-labelledby="term-title">
+        <div class="term-bar">
+          <span class="term-tab" id="term-title">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M3.5 4.5 7 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 11.5H12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            管理员：命令提示符
+          </span>
+          <button class="btn" type="button" data-copy-all="#term-body">复制全部</button>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="row">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <code class="cmd">cd "C:\Program Files\Microsoft Office\Office16"</code>
+            <button class="btn" type="button" data-copy='cd "C:\Program Files\Microsoft Office\Office16"' title="进入 Office 目录" aria-label="复制命令 cd">复制</button>
           </div>
-          <button id="confirmBtn" class="confirm-button" type="button">确定</button>
+          <div class="row">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <code class="cmd">cscript ospp.vbs /inpkey:XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99</code>
+            <button class="btn" type="button" data-copy="cscript ospp.vbs /inpkey:XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99" title="安装 GVLK" aria-label="复制命令 cscript ospp.vbs /inpkey">复制</button>
+          </div>
+          <div class="row">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <code class="cmd">cscript ospp.vbs /sethst:kms.eallion.com</code>
+            <button class="btn" type="button" data-copy="cscript ospp.vbs /sethst:kms.eallion.com" title="指定 KMS 主机" aria-label="复制命令 cscript ospp.vbs /sethst">复制</button>
+          </div>
+          <div class="row">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <code class="cmd">cscript ospp.vbs /act</code>
+            <button class="btn" type="button" data-copy="cscript ospp.vbs /act" title="请求激活" aria-label="复制命令 cscript ospp.vbs /act">复制</button>
+          </div>
+          <div class="row">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <code class="cmd">cscript ospp.vbs /dstatus</code>
+            <button class="btn" type="button" data-copy="cscript ospp.vbs /dstatus" title="查看许可状态" aria-label="复制命令 cscript ospp.vbs /dstatus">复制</button>
+          </div>
+          <div class="row is-cursor" aria-hidden="true">
+            <span class="prompt">C:\Program Files\Microsoft Office\Office16&gt;</span>
+            <span class="cursor"></span>
+          </div>
         </div>
+      </section>
 
-    <div class="terminal">
-      <div class="os-title">
-        <div class="os-title-logo">
-          <img src="assets/terminal.svg" alt>
-          <p>管理员：命令提示符</p>
-        </div>
-        <div class="os-title-tips">
-          <div id="tips" class="tips">💡[教程] 激活方法</div>
-          <div class="">/ 去激活 <a href="/index.html" target="_self" title="去激活 Windows" alt="去激活 Windows">Windows</a></div>
-        </div>
-      </div>
+      <section class="cards">
+        <article class="card">
+          <h2>激活步骤</h2>
+          <ol class="steps" role="list">
+            <li>确认安装的是 VOL 版本 Office，零售版无法激活。</li>
+            <li>以管理员身份打开命令提示符，进入 Office16 目录。</li>
+            <li><code>/act</code> 输出 <code>Product activation successful</code>。</li>
+          </ol>
+        </article>
 
-      <div class="os-info"></div>
-        <!-- The .line will be created here -->
+        <article class="card">
+          <h2>注意事项</h2>
+          <ul role="list">
+            <li>示例密钥属于 Pro Plus 2016，其他版本请查 GVLK 列表。</li>
+            <li>32 位系统的安装目录为 <code>Program Files (x86)</code>。</li>
+            <li>新版 Office 可用 Office Tool Plus 部署，激活服务器填同一地址。</li>
+            <li>连通性检测：<code>Test-NetConnection kms.eallion.com -Port 1688</code></li>
+          </ul>
+        </article>
+      </section>
 
-      <div class="container">
-        <div class="content">C:\Windows\system32> <div class="code" data-tooltip="tooltip1">cd "C:\Program Files\Microsoft Office\Office16"</div>
-          <div id="tooltip1" class="tooltip tooltip_office">进入 Office 目录。<button class="copy-button" type="button"
-              onclick="copyToClipboard('cd &quot;C:\\Program Files\\Microsoft Office\\Office16&quot;')">复制命令</button></div>
-        </div>
-        <div class="content">C:\Program Files\Microsoft Office\Office16> <div class="code" data-tooltip="tooltip2">cscript ospp.vbs /inpkey:XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99</div>
-          <div id="tooltip2" class="tooltip tooltip_office">安装 Key。获取 Key：<a
-            href="https://learn.microsoft.com/zh-cn/office/volume-license-activation/gvlks" target="_blank"
-            rel="noopener" title="KMS 客户端安装密钥" alt="KMS 客户端安装密钥">volume-license-activation</a><button class="copy-button" type="button"
-              onclick="copyToClipboard('cscript ospp.vbs /inpkey:XQNVK-8JYDB-WJ9W3-YJ8YR-WFG99')">复制命令</button></div>
-        </div>
-        <div class="content">C:\Program Files\Microsoft Office\Office16> <div class="code" data-tooltip="tooltip3">cscript ospp.vbs /sethst:kms.eallion.com</div>
-          <div id="tooltip3" class="tooltip tooltip_office">设置服务器为 kms.eallion.com <button class="copy-button" type="button"
-              onclick="copyToClipboard('cscript ospp.vbs /sethst:kms.eallion.com')">复制命令</button></div>
-        </div>
-        <div class="content">C:\Program Files\Microsoft Office\Office16> <div class="code" data-tooltip="tooltip4">cscript ospp.vbs /act</div>
-          <div id="tooltip4" class="tooltip tooltip_office">激活 Office。<button class="copy-button" type="button"
-              onclick="copyToClipboard('cscript ospp.vbs /act')">复制命令</button></div>
-        </div>
-      </div>
+      <section class="card links-card" aria-labelledby="links-title">
+        <h2 id="links-title">相关链接</h2>
+        <ul class="links" role="list">
+          <li><span>Office GVLK 列表</span><a href="https://learn.microsoft.com/zh-cn/office/volume-license-activation/gvlks" target="_blank" rel="noopener noreferrer">learn.microsoft.com</a></li>
+          <li><span>Office Deployment Tool</span><a href="https://www.microsoft.com/en-us/download/details.aspx?id=49117" target="_blank" rel="noopener noreferrer">microsoft.com</a></li>
+          <li><span>Office Tool Plus</span><a href="https://otp.landian.vip/zh-cn/" target="_blank" rel="noopener noreferrer">otp.landian.vip</a></li>
+        </ul>
+      </section>
 
-    </div>
-    
-  <div class="notepad">
-    <div class="head">
-      <div class="left container">
-        <img src="assets/notepad.jpg" alt>
-        <span>💡[教程] 激活方法 - 记事本<span>
-      </div>
-      <div class="right container">
-        <span id="minimize" class="material-icons"><img src="assets/minimize.svg" alt></span>
-        <span class="material-icons"><img src="assets/maximize.svg" alt></span>
-        <span id="close" class="material-icons"><img src="assets/close.svg" alt></span>
-      </div>
-    </div>
-    <div class="toolbar">
-      <span>文件</span><span>编辑</span><span>格式</span><span>查看</span><span>帮助</span>
-    </div>
-    <textarea aria-label="notepad">
-使用方法:
+      <footer class="page-foot">
+        <span>非官方服务，仅供学习与测试使用。</span>
+        <span class="page-foot-links">
+          <a href="https://e5n.cc/@eallion" target="_blank" rel="me noopener">Mastodon</a>
+          <a href="https://github.com/eallion" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </footer>
+    </main>
 
-💡激活 Office
-
-（说明：新版 Office 部署会涉及到一些专业工具，建议使用 Office Tool Plus: https://otp.landian.vip/zh-cn/ 激活服务器用 kms.eallion.com 即可。）
-
-
-你安装的 Office 必须是 VOL 版本，否则无法激活。
-
-可以从 msdn.itellyou.cn 上下载。
-
-在管理员权限的 cmd 或者 powershell 中执行下面命令，进入 32或64 位 Office 2016 的安装目录。
-
-（根据你安装的office是32位还是64位进入其中一个目录就可以了）：
-
-32位执行如下命令：
-
-  cd "C:\Program Files (x86)\Microsoft Office\Office16"
-
-64位执行如下命令：
-
-  cd "C:\Program Files\Microsoft Office\Office16"
-
-在管理员权限的 cmd 或者 powershell 中执行下面两个命令。执行完第一个命令后要等待命令行出现反馈提示，期间电脑必须联网。
-
-  cscript ospp.vbs /sethst:kms.eallion.com
-
-  cscript ospp.vbs /act
-
-如果提示看到 successful 的字样，那么就是激活成功了，重新打开 office 就好。
-
-用于基于 KMS 和 Active Directory 的 Office、Project 和 Visio 激活的 GVLK：
-
-https://learn.microsoft.com/zh-cn/office/volume-license-activation/gvlks
-    </textarea>
-    <div class="bottom-toolbar">
-      <div></div>
-      <div>Ln 1, Col 1</div>
-      <div> 100%</div>
-      <div>Windows (CRLF)</div>
-      <div>UTF-8</div>
-    </div>
-  </div>
-  <script src="assets/script.js" charset="utf-8"></script>
+    <div id="copy-status" class="toast" role="status" aria-live="polite"></div>
+    <script src="assets/script.js?v=2" defer></script>
   </body>
 </html>
