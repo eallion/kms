@@ -43,12 +43,13 @@ docker compose up -d
 | `SOCIAL_X_NAME` | 不显示 | X 用户名，设置后链接为 `https://x.com/{用户名}`，显示「X」 |
 | `SOCIAL_MASTODON_LINK` | 不显示 | Mastodon 完整链接 |
 | `SOCIAL_MASTODON_NAME` | 自动提取 | Mastodon 显示名（省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
-| `SOCIAL_LINKS` | 不显示 | 自定义社交，一个变量承载任意条：格式 `显示名|链接`，条目用 `;` 分隔，如 `博客\|https://example.com;https://mastodon.social/@u`，显示名可省略 |
+| `SOCIAL_LINKS` | 不显示 | 自定义社交，一个变量承载任意条，格式见下方说明 |
 
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
 - 容器以非 root 运行，`KMS_PORT` 小于 1024 会绑定失败。
 - Office 的 `ospp.vbs /sethst` 只能指定主机，客户端默认连接 1688；使用非默认端口时需在客户端另行用 `/setprt` 指定，页面命令不体现。
-- 社交链接默认只显示 GitHub；`SOCIAL_X_NAME`/`SOCIAL_GITHUB_NAME` 填用户名（不带 `@`，带 `@` 也会自动去掉）；`SOCIAL_LINKS` 用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
+- 社交链接默认只显示 GitHub；`SOCIAL_X_NAME`/`SOCIAL_GITHUB_NAME` 填用户名（不带 `@`，带 `@` 也会自动去掉）。
+- `SOCIAL_LINKS` 一个变量承载任意条：每条格式 `显示名|链接`，条目用分号 `;` 分隔，显示名可省略（省略时从链接域名提取）。例如 `博客|https://example.com;https://mastodon.social/@u` 表示两条：显示名「博客」和一条省略显示名的链接。名称和链接里不要使用 `|` 和 `;` 这两个字符。
 
 用 compose 自建时，变量写在项目目录的 `.env` 里（docker compose 自动加载）：
 
