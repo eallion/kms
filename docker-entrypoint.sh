@@ -57,7 +57,7 @@ append_social_link() {
   fi
 }
 
-# 生成 footer 社交媒体链接。所有社交变量都未设置时输出为空，页面不显示社交栏。
+# 生成 footer 社交媒体链接。未配置任何社交变量时，仅默认显示 GitHub。
 render_social_links() {
   links=""
 
@@ -74,9 +74,14 @@ render_social_links() {
   # Mastodon：链接为完整地址，显示名省略时从域名提取
   append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
 
-  # GitHub：提供用户名即显示，链接为 https://github.com/{用户名}
-  gh_name="${SOCIAL_GITHUB_NAME:-}"
-  if [ -n "$gh_name" ]; then
+  # GitHub：默认显示 github.com/eallion。SOCIAL_GITHUB=false 隐藏；
+  # SOCIAL_GITHUB_NAME 覆盖用户名，链接为 https://github.com/{用户名}
+  case "${SOCIAL_GITHUB:-}" in
+    [Ff][Aa][Ll][Ss][Ee]) gh_enabled=0 ;;
+    *) gh_enabled=1 ;;
+  esac
+  if [ "$gh_enabled" -eq 1 ]; then
+    gh_name="${SOCIAL_GITHUB_NAME:-eallion}"
     gh_name=$(printf '%s' "$gh_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
     gh_name="${gh_name#@}"
     if [ -n "$gh_name" ]; then

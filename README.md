@@ -63,21 +63,22 @@ docker run -d --name kms \
 
 ## 社交媒体（footer）
 
-默认不显示任何社交媒体（social 为 false）。设置下列任一变量即显示（变为 true）：
+默认只显示 GitHub（`github.com/eallion`）；X、Mastodon 和自定义社交默认不显示，设置对应变量后显示：
 
-| 变量 | 说明 |
-| --- | --- |
-| `SOCIAL_X_NAME` | X 用户名，显示「X」，链接自动为 `https://x.com/{用户名}` |
-| `SOCIAL_MASTODON_LINK` | Mastodon 完整链接，如 `https://e5n.cc/@用户名` |
-| `SOCIAL_MASTODON_NAME` | Mastodon 显示名（可省，省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
-| `SOCIAL_GITHUB_NAME` | GitHub 用户名，显示「GitHub」，链接自动为 `https://github.com/{用户名}` |
-| `SOCIAL_LINKS` | 自定义，数量不限。格式 `显示名|链接`，多个用分号分隔，显示名可省略 |
+| 变量 | 默认 | 说明 |
+| --- | --- | --- |
+| `SOCIAL_GITHUB` | 显示 | 设为 `false` 隐藏 GitHub |
+| `SOCIAL_GITHUB_NAME` | `eallion` | GitHub 用户名，覆盖默认值，链接为 `https://github.com/{用户名}` |
+| `SOCIAL_X_NAME` | 不显示 | X 用户名，设置后链接为 `https://x.com/{用户名}`，显示「X」 |
+| `SOCIAL_MASTODON_LINK` | 不显示 | Mastodon 完整链接 |
+| `SOCIAL_MASTODON_NAME` | 自动提取 | Mastodon 显示名（省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
+| `SOCIAL_LINKS` | 不显示 | 自定义，数量不限，格式 `显示名|链接`，多个用分号分隔 |
 
 ```bash
-# .env
+# .env 示例：隐藏默认 GitHub，显示自己的 X 与 Mastodon
+SOCIAL_GITHUB=false
 SOCIAL_X_NAME=eallion
 SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion
-SOCIAL_GITHUB_NAME=eallion
 SOCIAL_LINKS="博客|https://example.com"
 ```
 
