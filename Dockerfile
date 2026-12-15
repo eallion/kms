@@ -14,6 +14,9 @@ WORKDIR /www
 COPY index.html office.html healthz ./
 COPY assets ./assets
 
+# entrypoint 用 sed -i 在 /www 下创建临时文件并写回页面，必须让 www 用户可写。
+RUN chown -R www:www /www
+
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN chmod 755 /usr/local/bin/docker-entrypoint.sh
 
