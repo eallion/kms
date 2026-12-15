@@ -30,18 +30,25 @@ docker compose pull
 docker compose up -d
 ```
 
-## 环境变量（自建）
+## 环境变量
 
-页面文案与 vlmcsd 监听端口都由环境变量控制，不设置时使用下列默认值：
+页面文案、vlmcsd 监听端口与 footer 社交链接都由环境变量控制：
 
-| 变量 | 默认值 | 说明 |
+| 变量 | 默认 | 说明 |
 | --- | --- | --- |
 | `KMS_HOST` | `router.lan` | 写入两个页面的标题、说明与激活命令 |
 | `KMS_PORT` | `1688` | vlmcsd 监听端口，同时显示在页面文案与连通性检测命令中 |
+| `SOCIAL_GITHUB` | 显示 | 设为 `false` 隐藏 GitHub |
+| `SOCIAL_GITHUB_NAME` | `eallion` | GitHub 用户名，覆盖默认值，链接为 `https://github.com/{用户名}` |
+| `SOCIAL_X_NAME` | 不显示 | X 用户名，设置后链接为 `https://x.com/{用户名}`，显示「X」 |
+| `SOCIAL_MASTODON_LINK` | 不显示 | Mastodon 完整链接 |
+| `SOCIAL_MASTODON_NAME` | 自动提取 | Mastodon 显示名（省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
+| `SOCIAL_LINKS` | 不显示 | 自定义社交，数量不限，格式 `显示名|链接`，多个用分号分隔 |
 
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
 - 容器以非 root 运行，`KMS_PORT` 小于 1024 会绑定失败。
 - Office 的 `ospp.vbs /sethst` 只能指定主机，客户端默认连接 1688；使用非默认端口时需在客户端另行用 `/setprt` 指定，页面命令不体现。
+- 社交链接默认只显示 GitHub；`SOCIAL_X_NAME`/`SOCIAL_GITHUB_NAME` 填用户名（不带 `@`，带 `@` 也会自动去掉）；`SOCIAL_LINKS` 用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
 
 用 compose 自建时，变量写在项目目录的 `.env` 里（docker compose 自动加载）：
 
@@ -49,6 +56,10 @@ docker compose up -d
 # .env
 KMS_HOST=kms.example.com
 KMS_PORT=1688
+SOCIAL_GITHUB=false
+SOCIAL_X_NAME=eallion
+SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion
+SOCIAL_LINKS="博客|https://example.com"
 ```
 
 `KMS_PORT` 同时控制容器内 vlmcsd 的监听端口与宿主端口映射；`KMS_HOST` 只影响页面文案。直接用 `docker run` 时：
@@ -60,29 +71,6 @@ docker run -d --name kms \
   -p 1688:1688 -p 16880:8080 \
   eallion/kms:latest
 ```
-
-## 社交媒体（footer）
-
-默认只显示 GitHub（`github.com/eallion`）；X、Mastodon 和自定义社交默认不显示，设置对应变量后显示：
-
-| 变量 | 默认 | 说明 |
-| --- | --- | --- |
-| `SOCIAL_GITHUB` | 显示 | 设为 `false` 隐藏 GitHub |
-| `SOCIAL_GITHUB_NAME` | `eallion` | GitHub 用户名，覆盖默认值，链接为 `https://github.com/{用户名}` |
-| `SOCIAL_X_NAME` | 不显示 | X 用户名，设置后链接为 `https://x.com/{用户名}`，显示「X」 |
-| `SOCIAL_MASTODON_LINK` | 不显示 | Mastodon 完整链接 |
-| `SOCIAL_MASTODON_NAME` | 自动提取 | Mastodon 显示名（省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
-| `SOCIAL_LINKS` | 不显示 | 自定义，数量不限，格式 `显示名|链接`，多个用分号分隔 |
-
-```bash
-# .env 示例：隐藏默认 GitHub，显示自己的 X 与 Mastodon
-SOCIAL_GITHUB=false
-SOCIAL_X_NAME=eallion
-SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion
-SOCIAL_LINKS="博客|https://example.com"
-```
-
-注意：`SOCIAL_X_NAME`/`SOCIAL_GITHUB_NAME` 填用户名（不带 `@`，带 `@` 也会自动去掉）；自定义项用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
 
 ## 镜像
 
