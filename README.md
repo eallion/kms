@@ -63,25 +63,25 @@ docker run -d --name kms \
 
 ## 社交媒体（footer）
 
-默认不显示任何社交媒体（social 为 false）。设置下列任一变量即显示（变为 true），每项可填两个参数：显示名；链接。链接必填；显示名省略时从链接域名提取名称（如 `x.com` → `x`）：
+默认不显示任何社交媒体（social 为 false）。设置下列任一变量即显示（变为 true）：
 
 | 变量 | 说明 |
 | --- | --- |
-| `SOCIAL_X_LINK` / `SOCIAL_X_NAME` | X（Twitter） |
-| `SOCIAL_MASTODON_LINK` / `SOCIAL_MASTODON_NAME` | Mastodon，链接自动带 `rel="me"` |
-| `SOCIAL_GITHUB_LINK` / `SOCIAL_GITHUB_NAME` | GitHub |
+| `SOCIAL_X_NAME` | X 用户名，显示「X」，链接自动为 `https://x.com/{用户名}` |
+| `SOCIAL_MASTODON_LINK` | Mastodon 完整链接，如 `https://e5n.cc/@用户名` |
+| `SOCIAL_MASTODON_NAME` | Mastodon 显示名（可省，省略时从链接域名提取，如 `e5n.cc` → `e5n`） |
+| `SOCIAL_GITHUB_NAME` | GitHub 用户名，显示「GitHub」，链接自动为 `https://github.com/{用户名}` |
 | `SOCIAL_LINKS` | 自定义，数量不限。格式 `显示名|链接`，多个用分号分隔，显示名可省略 |
 
 ```bash
 # .env
-SOCIAL_X_LINK=https://x.com/yourname
-SOCIAL_X_NAME=X
-SOCIAL_MASTODON_LINK=https://mastodon.social/@yourname
-SOCIAL_GITHUB_LINK=https://github.com/yourname
-SOCIAL_LINKS="博客|https://example.com|https://example.org"
+SOCIAL_X_NAME=eallion
+SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion
+SOCIAL_GITHUB_NAME=eallion
+SOCIAL_LINKS="博客|https://example.com"
 ```
 
-注意：自定义项用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
+注意：`SOCIAL_X_NAME`/`SOCIAL_GITHUB_NAME` 填用户名（不带 `@`，带 `@` 也会自动去掉）；自定义项用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
 
 ## 镜像
 

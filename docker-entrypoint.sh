@@ -60,9 +60,31 @@ append_social_link() {
 # 生成 footer 社交媒体链接。所有社交变量都未设置时输出为空，页面不显示社交栏。
 render_social_links() {
   links=""
-  append_social_link "${SOCIAL_X_LINK:-}" "${SOCIAL_X_NAME:-}"
+
+  # X：提供用户名即显示，链接为 https://x.com/{用户名}
+  x_name="${SOCIAL_X_NAME:-}"
+  if [ -n "$x_name" ]; then
+    x_name=$(printf '%s' "$x_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
+    x_name="${x_name#@}"
+    if [ -n "$x_name" ]; then
+      append_social_link "https://x.com/${x_name}" "X"
+    fi
+  fi
+
+  # Mastodon：链接为完整地址，显示名省略时从域名提取
   append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
-  append_social_link "${SOCIAL_GITHUB_LINK:-}" "${SOCIAL_GITHUB_NAME:-}"
+
+  # GitHub：提供用户名即显示，链接为 https://github.com/{用户名}
+  gh_name="${SOCIAL_GITHUB_NAME:-}"
+  if [ -n "$gh_name" ]; then
+    gh_name=$(printf '%s' "$gh_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
+    gh_name="${gh_name#@}"
+    if [ -n "$gh_name" ]; then
+      append_social_link "https://github.com/${gh_name}" "GitHub"
+    fi
+  fi
+
+  # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接;显示名|链接"（显示名可省略）
   if [ -n "${SOCIAL_LINKS:-}" ]; then
     _ifs="$IFS"
     IFS=';'

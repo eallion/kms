@@ -7,14 +7,12 @@ services:
       - KMS_PORT=${KMS_PORT:-1688}
       # KMS 主机：写入页面标题、说明与激活命令。默认 router.lan。
       # - KMS_HOST=kms.example.com
-      # 社交媒体链接：默认不显示（social=false）。设置链接即显示，显示名可省略，
-      # 省略时自动从链接域名提取（如 x.com -> x）。
-      # - SOCIAL_X_LINK=https://x.com/yourname
-      # - SOCIAL_X_NAME=X
-      # - SOCIAL_MASTODON_LINK=https://mastodon.social/@yourname
-      # - SOCIAL_MASTODON_NAME=Mastodon
-      # - SOCIAL_GITHUB_LINK=https://github.com/yourname
-      # - SOCIAL_GITHUB_NAME=GitHub
+      # 社交媒体链接：默认不显示（social=false）。X/GitHub 只需填用户名，
+      # 链接自动拼接（x.com/{用户名}、github.com/{用户名}）；Mastodon 需完整链接。
+      # - SOCIAL_X_NAME=eallion         # 显示 X，链接 https://x.com/eallion
+      # - SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion  # 显示名省略时从域名提取
+      # - SOCIAL_MASTODON_NAME=Mastodon  # 可选显示名
+      # - SOCIAL_GITHUB_NAME=eallion     # 显示 GitHub，链接 https://github.com/eallion
       # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接;显示名|链接"（显示名可省略）
       # - SOCIAL_LINKS="博客|https://example.com"
     ports:
