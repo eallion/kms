@@ -80,7 +80,8 @@ code {
   gap: 22px;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 56px 24px 36px;
+  /* 底部留白：给固定 dock 让位，滚动到底时内容不被 dock 遮挡 */
+  padding: 56px 24px 112px;
 }
 
 .page-head {
@@ -426,17 +427,21 @@ code {
   color: var(--text-3);
 }
 
-/* 模拟 Windows 11 任务栏（居中图标组，不含右下角托盘） */
+/* 模拟 Windows 11 任务栏：固定贴底，居中图标组，不含右下角托盘 */
 
 .win-taskbar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 4px;
   width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
+  max-width: calc(100vw - 24px);
   padding: 6px 10px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
