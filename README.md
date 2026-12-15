@@ -46,8 +46,9 @@ docker compose up -d
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
 - 容器以非 root 运行，`KMS_PORT` 小于 1024 会绑定失败。
 - Office 的 `ospp.vbs /sethst` 只能指定主机，客户端默认连接 1688；使用非默认端口时需在客户端另行用 `/setprt` 指定，页面命令不体现。
+- 页面底部为模拟的 Windows 11 任务栏 dock：居中排列系统图标（开始、搜索、任务视图、小组件）、固定应用（文件资源管理器、Microsoft Edge、Microsoft Store）与社交图标；三个固定应用为外链（分别指向项目主页、Edge 官方下载页、Microsoft Store 网页），新标签页打开。免责声明文本位于 dock 上方。
 - 社交链接默认只显示 GitHub；`SOCIAL_GITHUB` 填用户名（`xxx` 或 `@xxx` 都按 `xxx` 拼链接），设为 `false` 隐藏；`SOCIAL_X` 填用户名（`xxx` 或 `@xxx` 链接都保留 `@`）。社交账号以图标形式出现在 footer 模拟的 Windows 11 任务栏中（微软官方图标，GitHub/X/Mastodon 为对应品牌图标，自定义链接为通用链接图标），悬浮显示账号名。
-- `SOCIAL_LINKS` 一个变量承载任意条：每条格式 `显示名|链接`，条目用分号 `;` 分隔，显示名可省略（省略时从链接域名提取）。例如 `博客|https://example.com;https://mastodon.social/@u` 表示两条：显示名「博客」和一条省略显示名的链接。名称和链接里不要使用 `|` 和 `;` 这两个字符。
+- `SOCIAL_LINKS` 一个变量承载任意条：每条格式 `显示名|链接|图标`，条目用分号 `;` 分隔，显示名和图标都可省略（显示名省略时从链接域名提取，图标省略时用通用链接图标）。图标可为内置名称（`github`/`x`/`mastodon`/`link`）或一段 SVG `<path d>` 代码。例如 `博客|https://example.com;@masto@xxx.social|https://xxx.social/@masto|mastodon` 表示两条。名称、链接和图标里不要使用 `|` 和 `;` 这两个字符。
 
 用 compose 自建时，变量写在项目目录的 `.env` 里（docker compose 自动加载）：
 

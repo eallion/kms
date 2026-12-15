@@ -44,8 +44,20 @@ extract_social_name() {
   esac
 }
 
+# 解析自定义社交图标：内置名称（github/x/mastodon/link）映射到品牌图标，
+# 其余值按 SVG <path d> 原样使用。
+resolve_icon() {
+  case "$1" in
+    [Gg][Ii][Tt][Hh][Uu][Bb]) printf '%s' "$ICON_GITHUB" ;;
+    [Xx]) printf '%s' "$ICON_X" ;;
+    [Mm][Aa][Ss][Tt][Oo][Dd][Oo][Nn]) printf '%s' "$ICON_MASTODON" ;;
+    [Ll][Ii][Nn][Kk]) printf '%s' "$ICON_LINK" ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+
 # 追加一条社交链接（任务栏图标项）。$1=链接（必填），$2=显示名（可空，自动从域名提取），
-# $3=图标 path（可空，默认链接图标），$4=rel 附加属性（可空）
+# $3=图标（可空，内置名称或 SVG path，默认链接图标），$4=rel 附加属性（可空）
 append_social_link() {
   [ -n "$1" ] || return 0
   url=$(printf '%s' "$1" | sed 's/^[ \t]*//; s/[ \t]*$//')
@@ -57,7 +69,11 @@ append_social_link() {
     name=$(extract_social_name "$url")
   fi
   [ -n "$name" ] || return 0
-  icon="${3:-$ICON_LINK}"
+  if [ -n "${3:-}" ]; then
+    icon=$(resolve_icon "$3")
+  else
+    icon="$ICON_LINK"
+  fi
   rel="noopener"
   [ -z "${4:-}" ] || rel="${4} ${rel}"
   links="${links}<a class=\"tb-item tb-link\" href=\"${url}\" target=\"_blank\" rel=\"${rel}\" title=\"${name}\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"${icon}\"/></svg></a>"
@@ -110,22 +126,31 @@ render_social_links() {
     fi
   fi
 
-  # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接;显示名|链接"（显示名可省略）
+  # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接|图标;..."（显示名可省略，图标可省略）
+  # 图标可为内置名称（github/x/mastodon/link）或一段 SVG <path d>，省略时用通用链接图标。
   if [ -n "${SOCIAL_LINKS:-}" ]; then
     _ifs="$IFS"
     IFS=';'
     for entry in $SOCIAL_LINKS; do
       case "$entry" in
+        *\|*\|*)
+          name="${entry%%|*}"
+          rest="${entry#*|}"
+          url="${rest%%|*}"
+          icon="${rest#*|}"
+          ;;
         *\|*)
           name="${entry%%|*}"
           url="${entry#*|}"
+          icon=""
           ;;
         *)
           name=""
           url="$entry"
+          icon=""
           ;;
       esac
-      append_social_link "$url" "$name"
+      append_social_link "$url" "$name" "$icon"
     done
     IFS="$_ifs"
   fi
