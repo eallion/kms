@@ -7,7 +7,7 @@ services:
       - KMS_PORT=${KMS_PORT:-1688}
       # KMS 主机：写入页面标题、说明与激活命令。默认 router.lan。
       # - KMS_HOST=kms.example.com
-      # 社交媒体：默认只显示 GitHub（github.com/eallion）。
+      # 社交媒体：以图标形式出现在 footer 模拟的 Windows 11 任务栏中。默认只显示 GitHub（github.com/eallion）。
       # - SOCIAL_GITHUB=false              # 隐藏 GitHub
       # - SOCIAL_GITHUB=other              # 换人：链接 github.com/other（@other 也按 other）
       # X / Mastodon 默认不显示，设置后显示：
