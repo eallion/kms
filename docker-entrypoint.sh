@@ -75,14 +75,13 @@ render_social_links() {
   append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
 
   # GitHub：默认显示 github.com/eallion。SOCIAL_GITHUB 的值即用户名（如 eallion），
-  # 设为 false 隐藏。
+  # 设为 false 隐藏。用户名按原样使用，不处理前导 @。
   gh_name="${SOCIAL_GITHUB:-eallion}"
   case "$gh_name" in
     [Ff][Aa][Ll][Ss][Ee]) gh_name="" ;;
   esac
   if [ -n "$gh_name" ]; then
     gh_name=$(printf '%s' "$gh_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
-    gh_name="${gh_name#@}"
     if [ -n "$gh_name" ]; then
       append_social_link "https://github.com/${gh_name}" "GitHub"
     fi

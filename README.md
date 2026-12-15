@@ -47,7 +47,7 @@ docker compose up -d
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
 - 容器以非 root 运行，`KMS_PORT` 小于 1024 会绑定失败。
 - Office 的 `ospp.vbs /sethst` 只能指定主机，客户端默认连接 1688；使用非默认端口时需在客户端另行用 `/setprt` 指定，页面命令不体现。
-- 社交链接默认只显示 GitHub；`SOCIAL_GITHUB` 填用户名（不带 `@`，带 `@` 也会自动去掉），设为 `false` 隐藏；`SOCIAL_X_NAME` 同理填 X 用户名。
+- 社交链接默认只显示 GitHub；`SOCIAL_GITHUB` 填 GitHub 用户名（原样拼接到链接，不要带 `@`），设为 `false` 隐藏；`SOCIAL_X_NAME` 填 X 用户名（带 `@` 也会自动去掉）。
 - `SOCIAL_LINKS` 一个变量承载任意条：每条格式 `显示名|链接`，条目用分号 `;` 分隔，显示名可省略（省略时从链接域名提取）。例如 `博客|https://example.com;https://mastodon.social/@u` 表示两条：显示名「博客」和一条省略显示名的链接。名称和链接里不要使用 `|` 和 `;` 这两个字符。
 
 用 compose 自建时，变量写在项目目录的 `.env` 里（docker compose 自动加载）：
