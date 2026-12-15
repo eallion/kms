@@ -74,17 +74,17 @@ render_social_links() {
   fi
 
   # Mastodon：SOCIAL_MASTODON 填联邦用户名（如 @xxx@xxx.social），
-  # 提取实例域名，拼接为 https://实例域名/@用户名，显示名为用户名。
+  # 提取实例域名拼接为链接 https://实例域名/@用户名，显示名保持输入原样。
   masto="${SOCIAL_MASTODON:-}"
   if [ -n "$masto" ]; then
     masto=$(printf '%s' "$masto" | sed 's/^[ \t]*//; s/[ \t]*$//')
-    masto="${masto#@}"
-    case "$masto" in
+    masto_user="${masto#@}"
+    case "$masto_user" in
       *@*)
-        masto_user="${masto%%@*}"
-        masto_instance="${masto#*@}"
-        if [ -n "$masto_user" ] && [ -n "$masto_instance" ]; then
-          append_social_link "https://${masto_instance}/@${masto_user}" "$masto_user" me
+        user="${masto_user%%@*}"
+        instance="${masto_user#*@}"
+        if [ -n "$user" ] && [ -n "$instance" ]; then
+          append_social_link "https://${instance}/@${user}" "$masto" me
         fi
         ;;
     esac
