@@ -2,15 +2,20 @@ services:
   vlmcsd:
     image: eallion/kms:latest
     container_name: vlmcsd
+    environment:
+      # KMS 监听端口：同时决定容器内 vlmcsd 端口与宿主映射（compose 变量插值）。
+      - KMS_PORT=${KMS_PORT:-1688}
+      # KMS 主机：写入页面标题、说明与激活命令。默认 kms.eallion.com。
+      # - KMS_HOST=kms.example.com
     ports:
-      - 1688:1688
-      - 16880:8080
+      - "${KMS_PORT:-1688}:${KMS_PORT:-1688}"
+      - "16880:8080"
     restart: always
     init: true
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD-SHELL", "nc -z 127.0.0.1 1688 && wget -q --spider http://127.0.0.1:8080/healthz"]
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 ${KMS_PORT:-1688} && wget -q --spider http://127.0.0.1:8080/healthz"]
       interval: 30s
       timeout: 10s
       retries: 3

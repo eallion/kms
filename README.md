@@ -20,7 +20,7 @@ slmgr /ato
 
 单个容器同时提供 KMS 服务与说明页面，基于 `mikolatero/vlmcsd` 镜像，非 root 运行：
 
-- `1688/tcp`：KMS 服务
+- `1688/tcp`：KMS 服务（端口可用环境变量修改）
 - `16880`：静态说明页，容器内监听 `8080`，仅 HTTP
 
 HTTPS 由宿主机 nginx 或 Cloudflare 终结，反代到宿主机 `16880` 端口。若只在本机反代，可把端口映射改成 `127.0.0.1:16880:8080` 避免直接对外暴露。
@@ -30,7 +30,38 @@ docker compose pull
 docker compose up -d
 ```
 
-### 镜像
+## 环境变量（自建）
+
+页面文案与 vlmcsd 监听端口都由环境变量控制，不设置时使用下列默认值：
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `KMS_HOST` | `kms.eallion.com` | 写入两个页面的标题、说明与激活命令 |
+| `KMS_PORT` | `1688` | vlmcsd 监听端口，同时显示在页面文案与连通性检测命令中 |
+
+- 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
+- 容器以非 root 运行，`KMS_PORT` 小于 1024 会绑定失败。
+- Office 的 `ospp.vbs /sethst` 只能指定主机，客户端默认连接 1688；使用非默认端口时需在客户端另行用 `/setprt` 指定，页面命令不体现。
+
+用 compose 自建时，变量写在项目目录的 `.env` 里（docker compose 自动加载）：
+
+```bash
+# .env
+KMS_HOST=kms.example.com
+KMS_PORT=1688
+```
+
+`KMS_PORT` 同时控制容器内 vlmcsd 的监听端口与宿主端口映射；`KMS_HOST` 只影响页面文案。直接用 `docker run` 时：
+
+```bash
+docker run -d --name kms \
+  -e KMS_HOST=kms.example.com \
+  -e KMS_PORT=1688 \
+  -p 1688:1688 -p 16880:8080 \
+  eallion/kms:latest
+```
+
+## 镜像
 
 CI 构建并推送两个 registry：
 
@@ -46,7 +77,7 @@ docker build -t eallion/kms:latest .
 docker compose up -d
 ```
 
-### 监控端点
+## 监控端点
 
 `/healthz` 是固定内容的静态文件，返回 `200` 和 `ok`，不随页面文案变化，支持 `HEAD`：
 

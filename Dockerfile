@@ -6,6 +6,10 @@ RUN apk add --no-cache busybox-extras \
  && addgroup -S www \
  && adduser -S -D -H -G www www
 
+# 可配置项默认值：KMS 主机与端口。页面文案与 vlmcsd 监听端口都使用这两个变量。
+ENV KMS_HOST=kms.eallion.com \
+    KMS_PORT=1688
+
 WORKDIR /www
 COPY index.html office.html healthz ./
 COPY assets ./assets
@@ -19,5 +23,6 @@ EXPOSE 1688 8080
 USER www
 
 # 保持上游 mikolatero/vlmcsd 的启动参数：前台、每请求断开、3 秒超时、日志到 stdout、详细日志。
+# 监听端口由 entrypoint 根据 KMS_PORT 通过 -P 注入。
 CMD ["-D", "-d", "-t", "3", "-e", "-v"]
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
