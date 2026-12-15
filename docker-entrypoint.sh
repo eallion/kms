@@ -74,14 +74,13 @@ render_social_links() {
   # Mastodon：链接为完整地址，显示名省略时从域名提取
   append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
 
-  # GitHub：默认显示 github.com/eallion。SOCIAL_GITHUB=false 隐藏；
-  # SOCIAL_GITHUB_NAME 覆盖用户名，链接为 https://github.com/{用户名}
-  case "${SOCIAL_GITHUB:-}" in
-    [Ff][Aa][Ll][Ss][Ee]) gh_enabled=0 ;;
-    *) gh_enabled=1 ;;
+  # GitHub：默认显示 github.com/eallion。SOCIAL_GITHUB 的值即用户名（如 eallion），
+  # 设为 false 隐藏。
+  gh_name="${SOCIAL_GITHUB:-eallion}"
+  case "$gh_name" in
+    [Ff][Aa][Ll][Ss][Ee]) gh_name="" ;;
   esac
-  if [ "$gh_enabled" -eq 1 ]; then
-    gh_name="${SOCIAL_GITHUB_NAME:-eallion}"
+  if [ -n "$gh_name" ]; then
     gh_name=$(printf '%s' "$gh_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
     gh_name="${gh_name#@}"
     if [ -n "$gh_name" ]; then
