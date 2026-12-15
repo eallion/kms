@@ -1,8 +1,6 @@
-# vlmcsd kms for windows
+# vlmcsd kms
 
-免费的 VL Windows 批量激活服务
-
-- [kms.eallion.com](https://kms.eallion.com)
+免费的 VL Windows 批量激活服务，单个容器同时提供 KMS 服务与说明页面。
 
 ## 激活命令
 
@@ -11,10 +9,12 @@ slmgr /upk
 
 slmgr /ipk NRG8B-VKK3Q-CXVCJ-9G2XF-6Q84J
 
-slmgr /skms kms.eallion.com
+slmgr /skms router.lan
 
 slmgr /ato
 ```
+
+`router.lan` 是 `KMS_HOST` 的默认值；端口保持默认 1688 时 `/skms` 不用写端口。
 
 ## 部署
 
@@ -36,7 +36,7 @@ docker compose up -d
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `KMS_HOST` | `kms.eallion.com` | 写入两个页面的标题、说明与激活命令 |
+| `KMS_HOST` | `router.lan` | 写入两个页面的标题、说明与激活命令 |
 | `KMS_PORT` | `1688` | vlmcsd 监听端口，同时显示在页面文案与连通性检测命令中 |
 
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
@@ -60,6 +60,28 @@ docker run -d --name kms \
   -p 1688:1688 -p 16880:8080 \
   eallion/kms:latest
 ```
+
+## 社交媒体（footer）
+
+默认不显示任何社交媒体（social 为 false）。设置下列任一变量即显示（变为 true），每项可填两个参数：显示名；链接。链接必填；显示名省略时从链接域名提取名称（如 `x.com` → `x`）：
+
+| 变量 | 说明 |
+| --- | --- |
+| `SOCIAL_X_LINK` / `SOCIAL_X_NAME` | X（Twitter） |
+| `SOCIAL_MASTODON_LINK` / `SOCIAL_MASTODON_NAME` | Mastodon，链接自动带 `rel="me"` |
+| `SOCIAL_GITHUB_LINK` / `SOCIAL_GITHUB_NAME` | GitHub |
+| `SOCIAL_LINKS` | 自定义，数量不限。格式 `显示名|链接`，多个用分号分隔，显示名可省略 |
+
+```bash
+# .env
+SOCIAL_X_LINK=https://x.com/yourname
+SOCIAL_X_NAME=X
+SOCIAL_MASTODON_LINK=https://mastodon.social/@yourname
+SOCIAL_GITHUB_LINK=https://github.com/yourname
+SOCIAL_LINKS="博客|https://example.com|https://example.org"
+```
+
+注意：自定义项用 `;` 分隔条目、`|` 分隔显示名与链接，名称和链接里不要使用这两个字符。
 
 ## 镜像
 
@@ -87,4 +109,4 @@ curl -I http://127.0.0.1:16880/healthz
 
 容器自身的 healthcheck 也走这个端点（`wget --spider`，即 HEAD）。
 
-![](assets/kms.eallion.com.png)
+![](assets/screenshot.png)

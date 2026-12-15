@@ -2,7 +2,7 @@
 set -eu
 
 # 可配置项默认值：KMS 主机与端口。页面文案与 vlmcsd 监听端口都使用这两个变量。
-: "${KMS_HOST:=kms.eallion.com}"
+: "${KMS_HOST:=router.lan}"
 : "${KMS_PORT:=1688}"
 
 # 端口必须是 1-65535 的数字（vlmcsd 要求数值端口）
@@ -25,6 +25,67 @@ else
   KMS_TARGET="$KMS_HOST:$KMS_PORT"
 fi
 
+# 从链接域名提取社交名称：取主域名第一个点之前的部分，如 x.com -> x
+extract_social_name() {
+  host="${1#*://}"
+  host="${host%%/*}"
+  case "$host" in
+    *:*) host="${host%%:*}" ;;
+  esac
+  case "$host" in
+    *.*) printf '%s' "${host%%.*}" ;;
+    *) printf '%s' "$host" ;;
+  esac
+}
+
+# 追加一条社交链接。$1=链接（必填），$2=显示名（可空，自动从域名提取），$3=rel 附加属性（可空）
+append_social_link() {
+  [ -n "$1" ] || return 0
+  url=$(printf '%s' "$1" | sed 's/^[ \t]*//; s/[ \t]*$//')
+  [ -n "$url" ] || return 0
+  name="$2"
+  if [ -n "$name" ]; then
+    name=$(printf '%s' "$name" | sed 's/^[ \t]*//; s/[ \t]*$//')
+  else
+    name=$(extract_social_name "$url")
+  fi
+  [ -n "$name" ] || return 0
+  if [ -n "${3:-}" ]; then
+    links="${links}<a href=\"${url}\" target=\"_blank\" rel=\"${3} noopener\">${name}</a>"
+  else
+    links="${links}<a href=\"${url}\" target=\"_blank\" rel=\"noopener\">${name}</a>"
+  fi
+}
+
+# 生成 footer 社交媒体链接。所有社交变量都未设置时输出为空，页面不显示社交栏。
+render_social_links() {
+  links=""
+  append_social_link "${SOCIAL_X_LINK:-}" "${SOCIAL_X_NAME:-}"
+  append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
+  append_social_link "${SOCIAL_GITHUB_LINK:-}" "${SOCIAL_GITHUB_NAME:-}"
+  if [ -n "${SOCIAL_LINKS:-}" ]; then
+    _ifs="$IFS"
+    IFS=';'
+    for entry in $SOCIAL_LINKS; do
+      case "$entry" in
+        *\|*)
+          name="${entry%%|*}"
+          url="${entry#*|}"
+          ;;
+        *)
+          name=""
+          url="$entry"
+          ;;
+      esac
+      append_social_link "$url" "$name"
+    done
+    IFS="$_ifs"
+  fi
+  if [ -n "$links" ]; then
+    printf '<span class="page-foot-links">%s</span>' "$links"
+  fi
+}
+
 # 用占位符渲染页面。重启时占位符已不存在，替换为空操作，幂等。
 for page in index.html office.html; do
   sed -i \
@@ -33,6 +94,19 @@ for page in index.html office.html; do
     -e "s|__KMS_TARGET__|${KMS_TARGET}|g" \
     "/www/$page"
 done
+
+# 注入 footer 社交链接；无配置时删除占位符行，页面不显示社交栏。
+social_block=$(render_social_links)
+if [ -n "$social_block" ]; then
+  esc=$(printf '%s' "$social_block" | busybox sed 's/[&|\\]/\\&/g')
+  for page in index.html office.html; do
+    sed -i "s|__SOCIAL_LINKS__|${esc}|g" "/www/$page"
+  done
+else
+  for page in index.html office.html; do
+    sed -i '/__SOCIAL_LINKS__/d' "/www/$page"
+  done
+fi
 
 # 静态站作为后台进程，vlmcsd 通过 exec 接管 PID 1 接收停止信号。
 /bin/busybox-extras httpd -f -p 8080 -h /www &

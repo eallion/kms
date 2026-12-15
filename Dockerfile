@@ -7,7 +7,7 @@ RUN apk add --no-cache busybox-extras \
  && adduser -S -D -H -G www www
 
 # 可配置项默认值：KMS 主机与端口。页面文案与 vlmcsd 监听端口都使用这两个变量。
-ENV KMS_HOST=kms.eallion.com \
+ENV KMS_HOST=router.lan \
     KMS_PORT=1688
 
 WORKDIR /www

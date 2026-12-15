@@ -5,8 +5,18 @@ services:
     environment:
       # KMS 监听端口：同时决定容器内 vlmcsd 端口与宿主映射（compose 变量插值）。
       - KMS_PORT=${KMS_PORT:-1688}
-      # KMS 主机：写入页面标题、说明与激活命令。默认 kms.eallion.com。
+      # KMS 主机：写入页面标题、说明与激活命令。默认 router.lan。
       # - KMS_HOST=kms.example.com
+      # 社交媒体链接：默认不显示（social=false）。设置链接即显示，显示名可省略，
+      # 省略时自动从链接域名提取（如 x.com -> x）。
+      # - SOCIAL_X_LINK=https://x.com/yourname
+      # - SOCIAL_X_NAME=X
+      # - SOCIAL_MASTODON_LINK=https://mastodon.social/@yourname
+      # - SOCIAL_MASTODON_NAME=Mastodon
+      # - SOCIAL_GITHUB_LINK=https://github.com/yourname
+      # - SOCIAL_GITHUB_NAME=GitHub
+      # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接;显示名|链接"（显示名可省略）
+      # - SOCIAL_LINKS="博客|https://example.com"
     ports:
       - "${KMS_PORT:-1688}:${KMS_PORT:-1688}"
       - "16880:8080"
