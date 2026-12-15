@@ -40,7 +40,7 @@ docker compose up -d
 | `KMS_PORT` | `1688` | vlmcsd 监听端口，同时显示在页面文案与连通性检测命令中 |
 | `SOCIAL_GITHUB` | `eallion` | GitHub 用户名，链接为 `https://github.com/{用户名}`；输入 `xxx` 或 `@xxx` 都按 `xxx`；设为 `false` 隐藏 |
 | `SOCIAL_X` | 不显示 | X 用户名，链接为 `https://x.com/@用户名`；输入 `xxx` 或 `@xxx` 都保留 `@`，显示「X」 |
-| `SOCIAL_MASTODON_NAME` | 不显示 | Mastodon 联邦用户名（如 `@xxx@xxx.social`），提取实例域名拼接为 `https://实例域名/@用户名`，显示名为用户名 |
+| `SOCIAL_MASTODON` | 不显示 | Mastodon 联邦用户名（如 `@xxx@xxx.social`），提取实例域名拼接为 `https://实例域名/@用户名`，显示名为用户名 |
 | `SOCIAL_LINKS` | 不显示 | 自定义社交，一个变量承载任意条，格式见下方说明 |
 
 - 端口保持默认 `1688` 时，`slmgr /skms` 命令不写端口；改成其他端口后自动变为 `slmgr /skms 主机:端口`。
@@ -57,7 +57,7 @@ KMS_HOST=kms.example.com
 KMS_PORT=1688
 SOCIAL_GITHUB=false
 SOCIAL_X=eallion
-SOCIAL_MASTODON_NAME=@eallion@e5n.cc
+SOCIAL_MASTODON=@eallion@e5n.cc
 SOCIAL_LINKS="博客|https://example.com;mastodon.social/@u"
 ```
 

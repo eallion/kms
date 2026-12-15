@@ -73,9 +73,9 @@ render_social_links() {
     append_social_link "https://x.com/${x_name}" "X"
   fi
 
-  # Mastodon：SOCIAL_MASTODON_NAME 填联邦用户名（如 @xxx@xxx.social），
+  # Mastodon：SOCIAL_MASTODON 填联邦用户名（如 @xxx@xxx.social），
   # 提取实例域名，拼接为 https://实例域名/@用户名，显示名为用户名。
-  masto="${SOCIAL_MASTODON_NAME:-}"
+  masto="${SOCIAL_MASTODON:-}"
   if [ -n "$masto" ]; then
     masto=$(printf '%s' "$masto" | sed 's/^[ \t]*//; s/[ \t]*$//')
     masto="${masto#@}"
