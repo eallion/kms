@@ -61,27 +61,44 @@ append_social_link() {
 render_social_links() {
   links=""
 
-  # X：提供用户名即显示，链接为 https://x.com/{用户名}
-  x_name="${SOCIAL_X_NAME:-}"
+  # X：SOCIAL_X 填用户名，链接为 https://x.com/@用户名。
+  # 输入纯用户名或 @用户名，链接都保留 @。
+  x_name="${SOCIAL_X:-}"
   if [ -n "$x_name" ]; then
     x_name=$(printf '%s' "$x_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
-    x_name="${x_name#@}"
-    if [ -n "$x_name" ]; then
-      append_social_link "https://x.com/${x_name}" "X"
-    fi
+    case "$x_name" in
+      @*) ;;
+      *) x_name="@${x_name}" ;;
+    esac
+    append_social_link "https://x.com/${x_name}" "X"
   fi
 
-  # Mastodon：链接为完整地址，显示名省略时从域名提取
-  append_social_link "${SOCIAL_MASTODON_LINK:-}" "${SOCIAL_MASTODON_NAME:-}" me
+  # Mastodon：SOCIAL_MASTODON_NAME 填联邦用户名（如 @xxx@xxx.social），
+  # 提取实例域名，拼接为 https://实例域名/@用户名，显示名为用户名。
+  masto="${SOCIAL_MASTODON_NAME:-}"
+  if [ -n "$masto" ]; then
+    masto=$(printf '%s' "$masto" | sed 's/^[ \t]*//; s/[ \t]*$//')
+    masto="${masto#@}"
+    case "$masto" in
+      *@*)
+        masto_user="${masto%%@*}"
+        masto_instance="${masto#*@}"
+        if [ -n "$masto_user" ] && [ -n "$masto_instance" ]; then
+          append_social_link "https://${masto_instance}/@${masto_user}" "$masto_user" me
+        fi
+        ;;
+    esac
+  fi
 
   # GitHub：默认显示 github.com/eallion。SOCIAL_GITHUB 的值即用户名（如 eallion），
-  # 设为 false 隐藏。用户名按原样使用，不处理前导 @。
+  # 设为 false 隐藏。输入 xxx 或 @xxx 都按 xxx 处理（去掉前导 @）。
   gh_name="${SOCIAL_GITHUB:-eallion}"
   case "$gh_name" in
     [Ff][Aa][Ll][Ss][Ee]) gh_name="" ;;
   esac
   if [ -n "$gh_name" ]; then
     gh_name=$(printf '%s' "$gh_name" | sed 's/^[ \t]*//; s/[ \t]*$//')
+    gh_name="${gh_name#@}"
     if [ -n "$gh_name" ]; then
       append_social_link "https://github.com/${gh_name}" "GitHub"
     fi

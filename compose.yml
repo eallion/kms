@@ -8,12 +8,11 @@ services:
       # KMS 主机：写入页面标题、说明与激活命令。默认 router.lan。
       # - KMS_HOST=kms.example.com
       # 社交媒体：默认只显示 GitHub（github.com/eallion）。
-      # - SOCIAL_GITHUB=false            # 隐藏 GitHub
-      # - SOCIAL_GITHUB=other            # 换成别人的 GitHub，链接 github.com/other
+      # - SOCIAL_GITHUB=false              # 隐藏 GitHub
+      # - SOCIAL_GITHUB=other              # 换人：链接 github.com/other（@other 也按 other）
       # X / Mastodon 默认不显示，设置后显示：
-      # - SOCIAL_X_NAME=eallion        # 链接 https://x.com/eallion，显示 X
-      # - SOCIAL_MASTODON_LINK=https://e5n.cc/@eallion
-      # - SOCIAL_MASTODON_NAME=Mastodon  # 可选显示名
+      # - SOCIAL_X=eallion                 # 链接 https://x.com/@eallion（输入 eallion 或 @eallion 都保留 @），显示 X
+      # - SOCIAL_MASTODON_NAME=@eallion@e5n.cc  # 联邦用户名，链接 https://e5n.cc/@eallion，显示名为用户名
       # 自定义社交，数量不限：SOCIAL_LINKS="显示名|链接;显示名|链接"（显示名可省略）
       # - SOCIAL_LINKS="博客|https://example.com"
     ports:
